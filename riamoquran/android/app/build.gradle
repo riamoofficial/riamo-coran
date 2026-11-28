@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.riamo.quran'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.riamo.quran'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        // Adresse du site chargé dans l'application : change-la si ton site a une autre adresse.
+        buildConfigField 'String', 'SITE_URL', '"https://riamoquran.pages.dev/"'
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies { implementation 'androidx.core:core:1.13.1' }

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d12">
+  <title>Riamo Quran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Iceland&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0a0d12">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand-row"><h1>Riamo Quran</h1><label class="lang-control" for="appLanguage">🌐 <select id="appLanguage" data-i18n-aria="language" aria-label="Langue"></select></label></div>
+    <nav class="tabs" id="mainTabs">
+      <button class="tab active" data-panel="panel-prayer" data-i18n="prayer">Prières</button>
+      <button class="tab" data-panel="panel-mosques" data-i18n="mosques">Mosquées</button>
+      <button class="tab" data-panel="panel-radio" data-i18n="radio">Radio</button>
+      <button class="tab" data-panel="panel-mushaf" data-i18n="mushaf">Mushaf</button>
+      <button class="tab" data-panel="panel-adhkar" data-i18n="adhkar">Adhkar</button>
+      <button class="tab" data-panel="panel-tv" data-i18n="tv">TV</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HEURES DE PRIÈRE ===== -->
+    <section id="panel-prayer" class="panel active">
+      <div class="card gold">
+        <div class="label" data-i18n="prayerTitle">HEURES DE PRIÈRE</div>
+        <h2 id="city">Localisation…</h2>
+        <div class="muted" id="coords"></div>
+        <div id="greg" class="small"></div>
+        <div id="hijri" class="gold-text small"></div>
+
+        <div class="row">
+          <button class="btn outline" id="cityBtn" data-i18n="changeCity">Changer de ville</button>
+          <button class="btn outline icon" id="locBtn" title="Utiliser ma position GPS" data-i18n-title="gpsTitle" data-i18n-aria="gpsTitle" aria-label="GPS">📍</button>
+        </div>
+        <div class="row">
+          <select id="method" aria-label="Méthode de calcul" data-i18n-aria="methodAria">
+            <option value="12" data-i18n="m12">UOIF (France)</option>
+            <option value="21" data-i18n="m21">Maroc</option>
+            <option value="4" data-i18n="m4">Umm al-Qura (Arabie saoudite)</option>
+            <option value="3" data-i18n="m3">Ligue islamique mondiale</option>
+            <option value="5" data-i18n="m5">Égypte</option>
+          </select>
+        </div>
+        <div class="status" id="status"></div>
+
+        <hr>
+        <div class="next">
+          <div>
+            <div class="label" data-i18n="next">PROCHAINE PRIÈRE</div>
+            <div class="next-name" id="nextName">—</div>
+          </div>
+          <div class="right">
+            <div class="next-time" id="nextTime">--:--</div>
+            <div class="small muted" id="countdown"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="today">Horaires du jour</h3>
+        <div id="times"></div>
+      </div>
+
+      <div class="card" id="qiblaCard">
+        <h3 data-i18n="qiblaTitle">Boussole Qibla</h3>
+        <div class="q-deg" id="qDeg">Qibla : --°</div>
+        <div class="q-wrap" id="qWrap"><svg id="qSvg" viewBox="0 0 300 300" role="img" aria-label="Qibla"></svg><div class="q-top" aria-hidden="true"></div></div>
+        <div class="q-msg" id="qMsg" aria-live="polite"></div>
+        <button class="btn yellow" id="qEnable" type="button" hidden data-i18n="qiblaEnable">Activer la boussole</button>
+        <div class="q-themes" id="qThemes" role="group"></div>
+        <div class="small muted" data-i18n="qiblaCalib">Si l’aiguille est imprécise, dessine un 8 avec ton téléphone pour le calibrer.</div>
+      </div>
+    </section>
+
+    <!-- ===== MOSQUÉES À PROXIMITÉ ===== -->
+    <section id="panel-mosques" class="panel">
+      <div class="card">
+        <h3 data-i18n="nearMosques">Mosquées à proximité</h3>
+        <div class="row">
+          <select id="radius" aria-label="Rayon de recherche" data-i18n-aria="radiusAria">
+            <option value="2" data-i18n="radius" data-i18n-arg="2">Rayon 2 km</option>
+            <option value="5" selected data-i18n="radius" data-i18n-arg="5">Rayon 5 km</option>
+            <option value="10" data-i18n="radius" data-i18n-arg="10">Rayon 10 km</option>
+            <option value="20" data-i18n="radius" data-i18n-arg="20">Rayon 20 km</option>
+          </select>
+          <button class="btn outline" id="refreshM" data-i18n="refresh">Actualiser</button>
+        </div>
+        <div id="mosques" class="list muted">Active la localisation pour voir les mosquées.</div>
+      </div>
+    </section>
+
+    <!-- ===== RADIO DU CORAN ===== -->
+    <section id="panel-radio" class="panel">
+      <h2 class="gold-text" data-i18n="radioTitle">Radio du Coran</h2>
+      <nav class="tabs" id="radioTabs">
+        <button class="tab active" data-r="live" data-i18n="liveTab">Live directs</button>
+        <button class="tab" data-r="lib" data-i18n="libTab">Bibliothèque</button>
+        <button class="tab" data-r="country" data-i18n="countryTab">Par pays</button>
+      </nav>
+      <div id="chips" class="chips" hidden></div>
+      <div id="rlist" class="list"></div>
+      <div id="embedBox" class="card" hidden></div>
+    </section>
+
+    <!-- ===== MUSHAF ===== -->
+    <section id="panel-mushaf" class="panel">
+      <div class="m-head">
+        <button class="m-pick" id="mJuz">JUZ 1</button>
+        <button class="m-pick" id="mSurah">Sourate</button>
+      </div>
+      <div id="mText" class="m-paper">Chargement…</div>
+    </section>
+
+    <!-- ===== ADHKAR ===== -->
+    <section id="panel-adhkar" class="panel">
+      <h2 class="gold-text" data-i18n="adhkar">Adhkar</h2>
+      <div id="adhChips" class="chips"></div>
+      <div id="adhList"></div>
+    </section>
+
+    <!-- ===== TÉLÉVISION CORAN ===== -->
+    <section id="panel-tv" class="panel">
+      <h2 class="gold-text" data-i18n="quranTv">Télévision du Coran</h2>
+      <div id="tvBox" class="card" hidden>
+        <div class="tv-wrap" id="tvWrap"><video id="tvVideo" controls playsinline></video><div class="tv-overlay"><button class="btn outline" id="tvFit" type="button">Remplir</button><button class="btn outline" id="tvExit" type="button" data-i18n="quit">✕ Quitter</button></div></div><div class="row tv-controls"><button class="btn yellow" id="tvFs" type="button" data-i18n="fullscreen">⛶ Plein écran</button><button class="btn outline" id="tvFit2" type="button">Remplir</button></div>
+        <div id="tvMsg" class="small"></div>
+        <button class="btn red" id="tvStop" style="margin-top:10px;width:100%" data-i18n="stop">Arrêter</button>
+      </div>
+      <div id="tvList" class="list"></div>
+    </section>
+  </main>
+
+  <!-- ===== BARRE LECTEUR (toujours visible) ===== -->
+  <div class="player" id="player" hidden>
+    <div id="pstatus" class="pstatus"></div>
+    <div class="row">
+      <button class="btn red" id="stopBtn" data-i18n="stop">Arrêter</button>
+      <button class="btn yellow" id="closeBtn" data-i18n="close">Fermer</button>
+    </div>
+  </div>
+
+  <footer>
+    <a href="about.html" data-i18n="about">À propos de nous</a> ·
+    <a href="privacy.html" data-i18n="privacy">Confidentialité &amp; politique</a>
+  </footer>
+
+
+  <!-- Barre du Mushaf -->
+  <div class="m-auto" id="mAuto">
+    <button id="mAutoGo" aria-label="Lecture du défilement" data-i18n-aria="autoAria">▶</button>
+    <span id="mAutoLb">Vitesse 3</span>
+    <button id="mAutoPlus" aria-label="Plus vite" data-i18n-aria="fasterAria">+</button>
+    <button id="mAutoMinus" aria-label="Moins vite" data-i18n-aria="slowerAria">−</button>
+    <button id="mAutoX" aria-label="Fermer" data-i18n-aria="close">✕</button>
+  </div>
+  <div class="m-bar" id="mBar">
+    <button id="mPlay"><span class="ic" id="mPlayIc">▶</span><span id="mPlayLb">Jouer</span></button>
+    <button id="mMarks"><span class="ic">⭐</span><span data-i18n="bookmarks">Signets</span></button>
+    <button id="mAutoBtn"><span class="ic">⏬</span><span data-i18n="scrollLb">Défilement</span></button>
+    <button id="mShare"><span class="ic">📤</span><span data-i18n="shareLb">Partager</span></button>
+    <button id="mTr"><span class="ic">🌐</span><span data-i18n="translationLb">Traduction</span></button>
+    <button id="mMore"><span class="ic">⋯</span><span data-i18n="moreTitle">Plus</span></button>
+  </div>
+
+  <div class="sheet" id="sheet">
+    <div class="sheet-in">
+      <div class="sheet-top"><h3 id="sheetTitle"></h3><button class="btn outline" id="sheetClose" data-i18n="close">Fermer</button></div>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script src="mushaf.js"></script>
+  <script src="adhkar-i18n.js"></script>
+  <script src="adhkar.js"></script>
+  <script src="tv.js"></script>
+  <script src="qibla.js"></script>
+  <script src="ads.js"></script>
+  <script src="background.js"></script>
+</body>
+</html>
